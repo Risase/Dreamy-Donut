@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreamy Donuts 🍩 — Komarock, Nairobi</title>
+  <meta name="description" content="Dreamy Donuts — Home-baked artisan donuts in Komarock, Nairobi. Custom flavors, vibrant designs, delivery available. Order via WhatsApp!" />
+  <meta property="og:title" content="Dreamy Donuts 🍩" />
+  <meta property="og:description" content="Home-baked artisan donuts in Komarock, Nairobi. Custom flavors & delivery available!" />
+  <link rel="icon" type="image/png" href="images/logo_nobg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #fff8f0;
+      overflow-x: hidden;
+      color: #6b4423;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── CSS Variables ─────────────────────────────────── */
+    :root {
+      --pink: #fb73bf;
+      --rose: #e85ba0;
+      --brown: #6b4423;
+      --peach: #fff8f0;
+      --light-pink: #ffe0f0;
+    }
+
+    /* ── Scrollbar ─────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--peach); }
+    ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 4px; }
+
+    /* ── Keyframes ─────────────────────────────────────── */
+    @keyframes heroGradient {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      50%       { transform: translateY(-30px) rotate(180deg); opacity: .7; }
+    }
+    @keyframes float2 {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+      33%  { transform: translateY(-25px) translateX(15px) rotate(120deg); }
+      66%  { transform: translateY(-10px) translateX(-10px) rotate(240deg); }
+      100% { transform: translateY(0) translateX(0) rotate(360deg); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-20px) scale(1.2); }
+    }
+    @keyframes drift {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+      25%  { transform: translateY(-40px) translateX(20px) rotate(90deg); }
+      50%  { transform: translateY(-20px) translateX(-15px) rotate(180deg); }
+      75%  { transform: translateY(-50px) translateX(10px) rotate(270deg); }
+      100% { transform: translateY(0) translateX(0) rotate(360deg); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(.8,0,1,1); }
+      50%       { transform: translateY(0); animation-timing-function: cubic-bezier(0,0,.2,1); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200%; }
+      100% { background-position:  200%; }
+    }
+    @keyframes pulse-pink {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,115,191,.6); }
+      50%       { box-shadow: 0 0 0 14px rgba(251,115,191,0); }
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); }
+      50%       { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      50%       { opacity: .5; transform: scale(1.3) rotate(180deg); }
+    }
+
+    /* ── Hero ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 80px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fb73bf, #ff9ecd, #ffd6ee, #e85ba0, #fb73bf, #c94d8f);
+      background-size: 400% 400%;
+      animation: heroGradient 6s ease infinite;
+      text-align: center;
+    }
+
+    /* Confetti */
+    .confetti-wrap { position: absolute; inset: 0; pointer-events: none; }
+    .confetti-item {
+      position: absolute;
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.15));
+      user-select: none;
+    }
+    .c1  { top:  8%; left:  5%; animation: float1 4s ease-in-out infinite; }
+    .c2  { top: 15%; right: 8%; animation: float2 5s ease-in-out .5s infinite; }
+    .c3  { top: 60%; left:  3%; animation: float3 3.5s ease-in-out 1s infinite; }
+    .c4  { top: 70%; right: 5%; animation: drift  6s ease-in-out .3s infinite; }
+    .c5  { top: 30%; left: 10%; font-size:1.5rem; animation: float2 4.5s ease-in-out 1.5s infinite; }
+    .c6  { top: 40%; right:12%; font-size:1.5rem; animation: float1 5.5s ease-in-out .8s infinite; }
+    .c7  { top: 80%; left: 20%; font-size:1.2rem; animation: float3 4s ease-in-out 2s infinite; }
+    .c8  { top: 85%; right:20%; font-size:1.2rem; animation: drift  5s ease-in-out 1.2s infinite; }
+    .c9  { top: 20%; left: 35%; font-size:1rem;   animation: float1 6s ease-in-out .6s infinite; }
+    .c10 { top: 55%; right:30%; font-size:1rem;   animation: float2 3.8s ease-in-out 2.2s infinite; }
+
+    .hero-logo {
+      width: min(240px, 60vw);
+      height: auto;
+      animation: logoFloat 3s ease-in-out infinite;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.2));
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      color: #fff;
+      text-shadow: 0 3px 12px rgba(0,0,0,.25);
+      letter-spacing: .5px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: rgba(255,255,255,.92);
+      margin-top: 10px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+    .scroll-arrow {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      animation: bounce 1.5s ease-in-out infinite;
+      z-index: 1;
+      cursor: pointer;
+      color: #fff;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.2));
+    }
+
+    /* ── Pink Divider ──────────────────────────────────── */
+    .pink-divider {
+      height: 6px;
+      background: linear-gradient(90deg, var(--pink), #ffd6ee, var(--rose), var(--pink));
+      background-size: 200%;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* ── Section Base ──────────────────────────────────── */
+    section { padding: 70px 20px; }
+    .section-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 6vw, 3rem);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #8b6f47;
+      margin-bottom: 48px;
+    }
+    .sparkle { display: inline-block; animation: sparkle 2s ease-in-out infinite; }
+
+    /* ── Menu Section ──────────────────────────────────── */
+    .menu-section {
+      background: linear-gradient(135deg, #fff0f7 0%, #fff8f0 50%, #f3e8ff 100%);
+    }
+    .menu-section .section-title { color: var(--brown); }
+
+    .menu-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 40px;
+    }
+    @media (max-width: 600px) {
+      .menu-imgs { grid-template-columns: 1fr; }
+    }
+    .menu-img-card {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(232,91,160,.2);
+      border: 3px solid var(--light-pink);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .menu-img-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 48px rgba(232,91,160,.35);
+    }
+    .menu-img-card img { width: 100%; object-fit: cover; }
+
+    /* Pricing badge */
+    .pricing-strip {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(251,115,191,.2);
+      border: 2px solid var(--light-pink);
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .pricing-strip h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--pink);
+      margin-bottom: 18px;
+    }
+    .pricing-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .price-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .price-label { font-size: .9rem; color: #8b6f47; font-weight: 600; }
+    .price-val {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      background: linear-gradient(90deg, var(--rose), var(--pink), #ffd6ee, var(--pink), var(--rose));
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    .pricing-note { font-size: .9rem; color: #8b6f47; }
+
+    /* ── Custom / Gallery Section ──────────────────────── */
+    .gallery-section { background: #fff8f0; }
+    .gallery-section .section-title { color: var(--rose); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(232,91,160,.18);
+      border: 3px solid var(--light-pink);
+      transition: transform .3s, box-shadow .3s;
+      animation: fadeInUp .7s forwards;
+      opacity: 0;
+    }
+    .gallery-card:nth-child(1) { animation-delay: .1s; }
+    .gallery-card:nth-child(2) { animation-delay: .2s; }
+    .gallery-card:nth-child(3) { animation-delay: .3s; }
+    .gallery-card:nth-child(4) { animation-delay: .4s; }
+    .gallery-card:nth-child(5) { animation-delay: .5s; }
+    .gallery-card:nth-child(6) { animation-delay: .6s; }
+    .gallery-card:nth-child(7) { animation-delay: .7s; }
+    .gallery-card:nth-child(8) { animation-delay: .8s; }
+    .gallery-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 22px 48px rgba(232,91,160,.35);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    /* ── Order Section ─────────────────────────────────── */
+    .order-section {
+      background: linear-gradient(135deg, #f3e8ff 0%, #fff0f7 100%);
+    }
+    .order-section .section-title { color: var(--rose); }
+
+    .order-card {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 32px;
+      box-shadow: 0 12px 48px rgba(251,115,191,.2);
+      padding: 40px 32px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--peach);
+      border-radius: 20px;
+      margin-bottom: 14px;
+      transition: background .3s;
+    }
+    .contact-item:hover { background: var(--light-pink); }
+    .contact-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+    .contact-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink);
+    }
+    .contact-sub { font-size: .85rem; color: #8b6f47; margin-top: 2px; }
+
+    /* CTA Buttons */
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      animation: pulse-green 2s ease-in-out infinite;
+    }
+    .btn-pink {
+      background: var(--pink);
+      color: #fff;
+      animation: pulse-pink 2.5s ease-in-out infinite;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--pink);
+      border: 2px solid var(--pink);
+    }
+    .btn-outline:hover { background: var(--light-pink); }
+
+    /* ── Social Section ────────────────────────────────── */
+    .social-section {
+      background: linear-gradient(135deg, #fb73bf 0%, #e85ba0 50%, #c94d8f 100%);
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .social-section h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .social-section p {
+      color: rgba(255,255,255,.9);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+    .social-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 20px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.15rem;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.6);
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,.15);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .25s, transform .2s, box-shadow .2s;
+    }
+    .btn-social:hover {
+      background: rgba(255,255,255,.28);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.15);
+    }
+    .btn-social svg { width: 22px; height: 22px; fill: #fff; }
+
+    /* ── Footer ────────────────────────────────────────── */
+    footer {
+      background: #fff;
+      border-top: 3px solid var(--light-pink);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: .92rem;
+      color: #8b6f47;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════ HERO ══ -->
+  <section class="hero" id="top">
+    <div class="confetti-wrap" aria-hidden="true">
+      <span class="confetti-item c1">🍩</span>
+      <span class="confetti-item c2">✨</span>
+      <span class="confetti-item c3">💗</span>
+      <span class="confetti-item c4">🌸</span>
+      <span class="confetti-item c5">🍩</span>
+      <span class="confetti-item c6">⭐</span>
+      <span class="confetti-item c7">💖</span>
+      <span class="confetti-item c8">🍩</span>
+      <span class="confetti-item c9">✨</span>
+      <span class="confetti-item c10">🌺</span>
+    </div>
+
+    <img src="images/logo_nobg.png" alt="Dreamy Donuts Logo" class="hero-logo" />
+
+    <h1>Dreamy Donuts</h1>
+    <p class="hero-tagline">🍩 D nut worry, order your donuts! 🍩</p>
+
+    <a class="scroll-arrow" href="#menu" aria-label="Scroll down">⬇️</a>
+  </section>
+
+  <div class="pink-divider"></div>
+
+  <!-- ══════════════════════════════════════ MENU ══ -->
+  <section class="menu-section" id="menu">
+    <h2 class="section-title">
+      <span class="sparkle">✨</span> Our Menu <span class="sparkle">✨</span>
+    </h2>
+    <p class="section-subtitle">Fresh, handcrafted donuts — made with love in Nairobi 🇰🇪</p>
+
+    <div class="menu-imgs">
+      <div class="menu-img-card">
+        <img src="images/our_flavors.jpg" alt="Our flavors" loading="lazy" />
+      </div>
+      <div class="menu-img-card">
+        <img src="images/menu_pricing.jpg" alt="Menu pricing" loading="lazy" />
+      </div>
+      <div class="menu-img-card">
+        <img src="images/menu_flavors.jpg" alt="Menu flavors" loading="lazy" />
+      </div>
+      <div class="menu-img-card">
+        <img src="images/flavors_we_offer.jpg" alt="Flavors we offer" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="pricing-strip">
+      <h3>💗 Pricing</h3>
+      <div class="pricing-row">
+        <div class="price-item">
+          <span class="price-label">Box of 6</span>
+          <span class="price-val">KSh 600</span>
+        </div>
+        <div class="price-item">
+          <span class="price-label">Single Donut</span>
+          <span class="price-val">KSh 650</span>
+        </div>
+      </div>
+      <p class="pricing-note">✨ Custom flavors & designs available on request! ✨</p>
+    </div>
+  </section>
+
+  <div class="pink-divider"></div>
+
+  <!-- ══════════════════════════════════ CUSTOM ══ -->
+  <section class="gallery-section" id="custom">
+    <h2 class="section-title" style="color:#e85ba0;">
+      💗 Custom Creations
+    </h2>
+    <p class="section-subtitle">Every box is a little piece of art 🎨</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-card"><img src="images/custom1.jpg" alt="Custom donut 1" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom2.jpg" alt="Custom donut 2" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom3.jpg" alt="Custom donut 3" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom4.jpg" alt="Custom donut 4" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom5.jpg" alt="Custom donut 5" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom6.jpg" alt="Custom donut 6" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom7.jpg" alt="Custom donut 7" loading="lazy" /></div>
+      <div class="gallery-card"><img src="images/custom8.jpg" alt="Custom donut 8" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <div class="pink-divider"></div>
+
+  <!-- ══════════════════════════════════ ORDER ══ -->
+  <section class="order-section" id="order">
+    <h2 class="section-title">
+      How to Order 🍩
+    </h2>
+    <p class="section-subtitle">We're just a message away!</p>
+
+    <div class="order-card">
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <div>
+          <div class="contact-label">WhatsApp / Call</div>
+          <a href="tel:+254794367800" class="contact-val">+254 794 367 800</a>
+          <div class="contact-sub">Available Monday – Saturday</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <a href="mailto:dreamydonuts1ke@gmail.com" class="contact-val">dreamydonuts1ke@gmail.com</a>
+          <div class="contact-sub">We'll respond within 24 hours</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val" style="color:#6b4423;">Komarock, Nairobi 🇰🇪</div>
+          <div class="contact-sub">Home-based · Delivery available</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a href="https://wa.me/254794367800" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#fff;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.518 3.658 1.419 5.167L2 22l4.979-1.404A9.962 9.962 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.968 7.968 0 01-4.077-1.11l-.29-.173-3.009.849.849-3.01-.19-.308A7.964 7.964 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a href="mailto:dreamydonuts1ke@gmail.com" class="btn btn-pink">
+          ✉️ Email Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="pink-divider"></div>
+
+  <!-- ══════════════════════════════════ SOCIAL ══ -->
+  <section class="social-section">
+    <h2>Follow for More 💗</h2>
+    <p>See new flavors, custom orders & sweet surprises!</p>
+    <div class="social-btns">
+      <a href="https://www.tiktok.com/@dreamy.donuts1" target="_blank" rel="noopener" class="btn-social">
+        <!-- TikTok icon -->
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.52V6.75a4.85 4.85 0 01-1.02-.06z"/></svg>
+        TikTok
+      </a>
+      <a href="https://www.instagram.com/dreamy.donuts1/" target="_blank" rel="noopener" class="btn-social">
+        <!-- Instagram icon -->
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ FOOTER ══ -->
+  <footer>
+    © 2026 Dreamy Donuts · Made with 💗 in Komarock, Nairobi, Kenya
+  </footer>
+
+</body>
+</html>
